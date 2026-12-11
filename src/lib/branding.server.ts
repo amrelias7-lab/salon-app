@@ -45,7 +45,7 @@ function createPublicClient() {
  * ويلتقطه loadSalonBranding ويرجع القيم الافتراضية.
  */
 async function readBrandingCached(): Promise<CachedBranding> {
-  "use cache";
+  "";
   cacheLife("minutes");
   cacheTag(SALON_BRANDING_CACHE_TAG);
 
@@ -88,7 +88,7 @@ export async function getSalonBranding(): Promise<SalonBranding> {
 
 /** لون شريط المتصفح لـ generateViewport() فقط. */
 export async function getSalonThemeColor(): Promise<string> {
-  "use cache";
+  "";
   cacheLife("minutes");
   cacheTag(SALON_BRANDING_CACHE_TAG);
 
