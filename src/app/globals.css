@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /*
+   * ألوان الهوية. القيمتان --brand و --brand-contrast هنا افتراضيتان فقط،
+   * ويكتب layout.tsx فوقهما القيم الحقيقية من salon_settings على وسم <html>.
+   */
+  --brand: #b4472a;
+  --brand-contrast: #ffffff;
+  --brand-strong: color-mix(in srgb, var(--brand) 82%, black);
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, white);
+
+  /* ألوان محايدة ثابتة، لا تتأثر بلون الصالون. */
+  --surface: #f6f7f8;
+  --surface-raised: #ffffff;
+  --ink: #22252a;
+  --muted: #5f6670;
+  --line: #e2e4e8;
+}
+
+/*
+ * ربط المتغيرات بأدوات Tailwind: bg-brand و text-brand-contrast و border-line ... إلخ.
+ * كلمة inline تجعل Tailwind يقرأ قيمة var() وقت التشغيل، فيعمل تغيير اللون من القاعدة.
+ */
+@theme inline {
+  --font-sans: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
