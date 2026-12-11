@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { cacheLife, cacheTag } from "next/cache";
 import { cache } from "react";
 
 import {
@@ -45,9 +44,8 @@ function createPublicClient() {
  * ويلتقطه loadSalonBranding ويرجع القيم الافتراضية.
  */
 async function readBrandingCached(): Promise<CachedBranding> {
-  "";
-  cacheLife("minutes");
-  cacheTag(SALON_BRANDING_CACHE_TAG);
+
+  
 
   const supabase = createPublicClient();
   const { data, error } = await supabase
@@ -88,9 +86,8 @@ export async function getSalonBranding(): Promise<SalonBranding> {
 
 /** لون شريط المتصفح لـ generateViewport() فقط. */
 export async function getSalonThemeColor(): Promise<string> {
-  "";
-  cacheLife("minutes");
-  cacheTag(SALON_BRANDING_CACHE_TAG);
+
+
 
   try {
     const supabase = createPublicClient();
