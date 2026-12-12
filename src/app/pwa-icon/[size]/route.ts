@@ -12,7 +12,6 @@ export async function GET(
   const size = Number((await params).size);
   if (!ICON_SIZES.includes(size)) return new Response(null, { status: 404 });
 
-  const maskable = new URL(request.url).searchParams.get("maskable") === "1";
   const { logoUrl, primaryColor } = await getSalonBranding();
 
   const logoDataUri = logoUrl
@@ -27,7 +26,6 @@ export async function GET(
     justifyContent: "center",
   } as const;
 
-  const side = Math.round(size * (maskable ? 0.56 : 0.8));
   const circle = Math.round(size * 0.4);
 
   const root = logoDataUri
@@ -37,9 +35,9 @@ export async function GET(
         createElement("img", {
           src: logoDataUri,
           alt: "",
-          width: side,
-          height: side,
-          style: { objectFit: "contain" },
+          width: size,
+          height: size,
+          style: { objectFit: "cover" },
         }),
       )
     : createElement(
@@ -59,8 +57,6 @@ export async function GET(
     width: size,
     height: size,
     headers: {
-      // لا نخزّن الأيقونة البديلة إذا كان هناك لوجو فشل رسمه
-      // (الاسم بحروف صغيرة ليستبدل الافتراضي ولا يندمج معه)
       "cache-control":
         logoUrl && !logoDataUri ? "no-store" : "public, max-age=3600",
     },
